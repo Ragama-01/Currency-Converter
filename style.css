@@ -1,0 +1,414 @@
+
+    :root {
+      --bg:          #f5f2eb;   /* warm off-white background */
+      --surface:     #edeae0;   /* slightly darker surface */
+      --card:        #ffffff;   /* white cards */
+      --border:      #ddd9ce;   /* subtle borders */
+      --accent:      #c17f3a;   /* warm amber — the main colour */
+      --accent-dark: #9a6228;   /* darker amber for hover states */
+      --accent-light:#f5e6d0;   /* very light amber for backgrounds */
+      --text:        #1a1714;   /* near-black text */
+      --muted:       #8c8070;   /* grey text for labels */
+      --error:       #c0392b;   /* red for error messages */
+      --success:     #27ae60;   /* green (unused but good to have) */
+ 
+      --ff-display: 'Syne', sans-serif;         /* heading font */
+      --ff-mono:    'IBM Plex Mono', monospace;  /* number/code font */
+ 
+      --radius: 14px;           /* how rounded the corners are */
+      --shadow: 0 4px 24px rgba(0,0,0,0.08); /* card shadow */
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       RESET
+       Browsers add their own default padding/margin.
+       We remove it so we start with a clean slate.
+    ════════════════════════════════════════════════════════════ */
+    *, *::before, *::after {/*For every single element on this website, before and after the element */
+      box-sizing: border-box; /* padding/border don't add to element size */
+      margin: 0;
+      padding: 0;
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       BASE BODY STYLES
+    ════════════════════════════════════════════════════════════ */
+    body {
+      min-height: 100vh;             /* fill the full viewport height */
+      background-color: var(--bg);
+      /* a subtle dot pattern overlay for texture */
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 24px 24px;
+      font-family: var(--ff-display);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       HEADER
+    ════════════════════════════════════════════════════════════ */
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+      /* animation: name duration timing-function delay fill-mode */
+      animation: slideDown 1.0s ease both;
+    }
+ 
+    .badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 100px;          /* pill shape */
+      padding: 4px 14px;
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+ 
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem); /* fluid: min 2rem, preferred 5vw, max 3rem */
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+ 
+    h1 span {
+      color: var(--accent);           /* highlight word in amber */
+    }
+ 
+    .subtitle {
+      margin-top: 10px;
+      font-family: var(--ff-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       CARD — the white box that holds the converter
+    ════════════════════════════════════════════════════════════ */
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      animation: slideUp 0.6s 0.1s ease both; /* 0.1s delay = appears after header */
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       FORM LABELS
+       Small uppercase text above each input
+    ════════════════════════════════════════════════════════════ */
+    .field-label {
+      display: block;
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       AMOUNT INPUT
+       The big number input at the top of the card
+    ════════════════════════════════════════════════════════════ */
+    .amount-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+ 
+    .amount-input {
+      width: 100%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-family: var(--ff-mono);
+      font-size: 2rem;               /* big number */
+      font-weight: 500;
+      color: var(--text);
+      outline: none;                 /* remove browser default outline */
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+ 
+    /* Styling the input when the user clicks into it */
+    .amount-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-light);
+    }
+ 
+    /* Styling the placeholder text */
+    .amount-input::placeholder {
+      color: var(--border);
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       CURRENCY ROW
+       Three columns: [FROM select] [swap button] [TO select]
+    ════════════════════════════════════════════════════════════ */
+    .currency-row {
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr; /* middle column is fixed 44px for the swap btn */
+      align-items: end;                     /* align to bottom of row */
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+ 
+    .select-wrap {
+      position: relative; /* needed to position the arrow icon */
+    }
+ 
+    /* The dropdown <select> element */
+    .currency-select {
+      width: 100%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 36px 13px 14px; /* right padding makes room for the arrow icon */
+      font-family: var(--ff-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      appearance: none;              /* hide the browser's default dropdown arrow */
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+ 
+    .currency-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-light);
+    }
+ 
+    /* Our custom arrow icon inside the select */
+    .select-arrow {
+      position: absolute;
+      right: 12px;
+      bottom: 14px;
+      width: 14px;
+      height: 14px;
+      pointer-events: none; /* clicks pass through to the select below */
+      color: var(--muted);
+    }
+ 
+    /* SWAP BUTTON */
+    .swap-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;            /* circle */
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s;
+      flex-shrink: 0;
+    }
+ 
+    .swap-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-light);
+      transform: rotate(180deg);     /* spins on hover */
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       CONVERT BUTTON
+    ════════════════════════════════════════════════════════════ */
+    .convert-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      font-family: var(--ff-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+ 
+    .convert-btn:hover:not(:disabled) {
+      background: var(--accent-dark);
+    }
+ 
+    .convert-btn:active:not(:disabled) {
+      transform: scale(0.98);        /* slight press-in effect */
+    }
+ 
+    .convert-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       LOADING SPINNER
+       An animated circle that shows while we wait for the API
+    ════════════════════════════════════════════════════════════ */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;                 /* hidden by default, shown via JS */
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       ERROR MESSAGE
+    ════════════════════════════════════════════════════════════ */
+    .error-msg {
+      display: none;                 /* hidden by default */
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: #fdf0ee;
+      border: 1px solid #f5c6c0;
+      border-radius: 8px;
+      color: var(--error);
+      font-family: var(--ff-mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+ 
+    .error-msg.show { display: block; }
+ 
+    /* ════════════════════════════════════════════════════════════
+       RESULT PANEL
+       Hidden until a conversion is completed
+    ════════════════════════════════════════════════════════════ */
+    .result-panel {
+      display: none;                 /* hidden by default */
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      animation: fadeIn 0.4s ease both;
+    }
+ 
+    .result-panel.show { display: block; }
+ 
+    /* "1,000 USD =" label above the big result */
+    .result-label {
+      font-family: var(--ff-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+ 
+    /* The big converted number */
+    .result-value {
+      font-size: clamp(2.2rem, 8vw, 3.2rem);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+ 
+    /* The small "1 USD = 129.5 KES" rate note */
+    .result-rate {
+      font-family: var(--ff-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+ 
+    /* Two boxes: forward rate and inverse rate */
+    .rate-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+ 
+    .rate-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+ 
+    .rate-box-label {
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+ 
+    .rate-box-value {
+      font-family: var(--ff-mono);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════════════════════ */
+    footer {
+      margin-top: 24px;
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+      animation: slideUp 0.6s 0.2s ease both;
+    }
+ 
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       KEYFRAME ANIMATIONS
+       @keyframes defines the start and end state of an animation.
+       Elements reference these by name in their 'animation' property.
+    ════════════════════════════════════════════════════════════ */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+ 
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+ 
+    /* ════════════════════════════════════════════════════════════
+       RESPONSIVE — adjusts layout on small screens
+    ════════════════════════════════════════════════════════════ */
+    @media (max-width: 400px) {
+      .card { padding: 24px 16px; }
+      .amount-input { font-size: 1.6rem; }
+    }
